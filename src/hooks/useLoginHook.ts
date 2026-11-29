@@ -11,37 +11,37 @@ import { type LoginFormData, loginSchema, signupSchema, type SignupFormdata } fr
 // 1. USE EXPENSE HOOK
 // ==========================================
 export const useExpenseHook = () => {
-    const { currentPage, limit, search } = useExpense();
+  const { currentPage, limit, search } = useExpense();
 
-    const fetchAllExpenses = async () => {
-        const response = await API.get('/expenses/get-all-exp', {
-            params: {
-                page: currentPage,
-                limit: limit,
-                search: search
-            }
-        });
-        return response.data?.expensesData || {};
-    };
-    
-    const { data: expensesData = {}, isLoading, error } = useQuery({
-        queryKey: ['expenses', currentPage, limit, search],
-        queryFn: fetchAllExpenses,
-        staleTime: 5 * 60 * 1000,
-        retry: false,
+  const fetchAllExpenses = async () => {
+    const response = await API.get('/expenses/get-all-exp', {
+      params: {
+        page: currentPage,
+        limit: limit,
+        search: search
+      }
     });
+    return response.data?.expensesData || {};
+  };
 
-    return {
-        expenses: expensesData?.expenses || [],
-        allExpenses: expensesData,
-        totalPages: expensesData?.totalPages || 1,
-        totalRows: expensesData?.totalRows || 0,
-        totalIncom: expensesData?.totalIncome || 0,
-        totalExpense: expensesData?.totalExpense || 0,
-        isLoading,
-        topLeaders: expensesData?.topLeaders || [],
-        error
-    };
+  const { data: expensesData = {}, isLoading, error } = useQuery({
+    queryKey: ['expenses', currentPage, limit, search],
+    queryFn: fetchAllExpenses,
+    staleTime: 5 * 60 * 1000,
+    retry: false,
+  });
+
+  return {
+    expenses: expensesData?.expenses || [],
+    allExpenses: expensesData,
+    totalPages: expensesData?.totalPages || 1,
+    totalRows: expensesData?.totalRows || 0,
+    totalIncom: expensesData?.totalIncome || 0,
+    totalExpense: expensesData?.totalExpense || 0,
+    isLoading,
+    topLeaders: expensesData?.topLeaders || [],
+    error
+  };
 };
 
 // ==========================================
@@ -65,9 +65,10 @@ export const loginInputFields: {
       nameId: "password",
       placeHolder: "Password",
     },
-];
+  ];
 
 export const useLoginHook = () => {
+  const [isGuest, setIsGuest] = useState<boolean>(false);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [apiError, setApiError] = useState<string | null>(null);
@@ -82,13 +83,19 @@ export const useLoginHook = () => {
     mode: 'onTouched'
   });
 
+  
   const loginMutation = useMutation({
     mutationFn: async (data: LoginFormData) => {
       setApiError(null); // Request shuru hote hi purana error clear
-      const response = await API.post('/users/login-user', {
-        email: data.email,
-        password: data.password
-      });
+      let response;
+
+      
+        response = await API.post('/users/login-user', {
+          email: data.email,
+          password: data.password
+        })
+         
+
       return response.data;
     },
     onSuccess: (serverData) => {
@@ -111,7 +118,15 @@ export const useLoginHook = () => {
     loginMutation.mutate(data);
   };
 
+    const handleGuestLogin = () => {
+    loginMutation.mutate({
+      email: "anchal.koshta007@gmail.com",
+      password: "A12345678"
+    });
+  };
+
   return {
+    handleGuestLogin,
     register,
     handleSubmit: hookFormSubmit(onSubmit), // Ek baar wrap karke sahi reference return kiya
     errors,
@@ -131,83 +146,83 @@ export const signupInputFields: {
   nameId: keyof SignupFormdata;
   placeHolder: string;
 }[] = [
-  {
-    fieldName: "Full Name",
-    inputType: "text",
-    nameId: "name",
-    placeHolder: "Your Full Name",
-  },
-  {
-    fieldName: "Email",
-    inputType: "email",
-    nameId: "email",
-    placeHolder: "xyz@domain.com",
-  },
-  {
-    fieldName: "Phone",
-    inputType: "tel",
-    nameId: "phone",
-    placeHolder: "Phone",
-  },
-  {
-    fieldName: "Password",
-    inputType: "password",
-    nameId: "password",
-    placeHolder: "Password",
-  },
-  {
-    fieldName: "Confirm Password",
-    inputType: "password",
-    nameId: "confirmPassword",
-    placeHolder: "Confirm Password",
-  },
-];
+    {
+      fieldName: "Full Name",
+      inputType: "text",
+      nameId: "name",
+      placeHolder: "Your Full Name",
+    },
+    {
+      fieldName: "Email",
+      inputType: "email",
+      nameId: "email",
+      placeHolder: "xyz@domain.com",
+    },
+    {
+      fieldName: "Phone",
+      inputType: "tel",
+      nameId: "phone",
+      placeHolder: "Phone",
+    },
+    {
+      fieldName: "Password",
+      inputType: "password",
+      nameId: "password",
+      placeHolder: "Password",
+    },
+    {
+      fieldName: "Confirm Password",
+      inputType: "password",
+      nameId: "confirmPassword",
+      placeHolder: "Confirm Password",
+    },
+  ];
 
 export const useSignupHook = () => {
-    const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
-    const [apiError, setApiError] = useState<string | null>(null);
-    const navigate = useNavigate();
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [apiError, setApiError] = useState<string | null>(null);
+  const navigate = useNavigate();
 
-    const {
-        register,
-        handleSubmit: hookFormSubmit,
-        formState: { errors },
-        reset,
-    } = useForm<SignupFormdata>({
-        resolver: zodResolver(signupSchema),
-        mode: "onTouched",
-    });
+  const {
+    register,
+    handleSubmit: hookFormSubmit,
+    formState: { errors },
+    reset,
+  } = useForm<SignupFormdata>({
+    resolver: zodResolver(signupSchema),
+    mode: "onTouched",
+  });
 
-    const onSubmit = async (data: SignupFormdata) => {
-        setIsSubmitting(true);
-        setApiError(null);
-        try {
-            const response = await API.post("/users/add-user", {
-                name: data.name,
-                email: data.email,
-                phone: data.phone,
-                password: data.password,
-            });
-            if (response.status === 201 || response.status === 200) {
-                reset();
-                navigate("/login");
-            }
-        } catch (error: any) {
-            const errorMsg = error.response?.data?.message || "Something is wrong";
-            setApiError(errorMsg);
-            console.error(errorMsg);
-        } finally {
-            setIsSubmitting(false);
-        }
-    };
+  const onSubmit = async (data: SignupFormdata) => {
+    setIsSubmitting(true);
+    setApiError(null);
+    try {
+      const response = await API.post("/users/add-user", {
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        password: data.password,
+      });
+      if (response.status === 201 || response.status === 200) {
+        reset();
+        navigate("/login");
+      }
+    } catch (error: any) {
+      const errorMsg = error.response?.data?.message || "Something is wrong";
+      setApiError(errorMsg);
+      console.error(errorMsg);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
-    return {
-        register,
-        handleSubmit: hookFormSubmit(onSubmit),  
-        errors,
-        isSubmitting,
-        apiError,
-        onSubmit,
-        inputFields: signupInputFields
-    };
+  return {
+    register,
+    handleSubmit: hookFormSubmit(onSubmit),
+    errors,
+    isSubmitting,
+    apiError,
+    onSubmit,
+    inputFields: signupInputFields
+  };
 };

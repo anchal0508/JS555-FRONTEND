@@ -19,6 +19,7 @@ import ExpensePage from "./page/ExpensePage.tsx";
 import Reports from "./page/Reports.tsx";
 import { ExpenseProvider } from "./context/expenseContext.tsx";
 import SkillSet from "./page/SkillSet.tsx";
+import ScrollToTop from "./components/ScrollToTop.tsx";
 
 const queryClient = new QueryClient();
 
@@ -26,6 +27,7 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
+      <ScrollToTop/>
         <Routes>
           <Route element={<App />}>
             <Route

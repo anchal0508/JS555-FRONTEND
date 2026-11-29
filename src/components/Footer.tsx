@@ -10,6 +10,8 @@ const Footer: React.FC = () => {
     { title: "LogIn", path: "/login" },
     { title: "SignUp", path: "/signup" },
     { title: "Gallery", path: "/gallery" },
+    { title: "Skills", path: "/skills" },
+    { title: "Admin", path: "/admin-55-settings" },
   ];
 
   const socialMediaStyle = "hover:scale-110 transition-transform";
