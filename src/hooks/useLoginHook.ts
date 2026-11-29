@@ -68,7 +68,6 @@ export const loginInputFields: {
   ];
 
 export const useLoginHook = () => {
-  const [isGuest, setIsGuest] = useState<boolean>(false);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [apiError, setApiError] = useState<string | null>(null);
