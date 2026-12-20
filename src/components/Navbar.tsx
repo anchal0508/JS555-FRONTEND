@@ -119,7 +119,7 @@ const Navbar: React.FC = () => {
 
       {/* Mobile view navigation */}
       <div
-        className={`${displayNav ? "block" : "hidden"} sm:hidden w-full space-y-10 bg-slate-600 z-40 transition-all fixed h-screen `}
+        className={`${displayNav ? "block" : "hidden"} pt-4 sm:hidden w-full space-y-10 bg-slate-600 z-40 transition-all fixed h-screen `}
       >
         {navlinks.map((items, index) => (
           <Link
@@ -134,7 +134,7 @@ const Navbar: React.FC = () => {
 
         {/* Mobile Logout Button */}
         {isLoggedIn && (
-          <button onClick={handleLogout} className="flex flex-row">
+          <button onClick={handleLogout} className="flex flex-row ml-auto mr-auto">
             <span>
               <SquarePower />
             </span>

@@ -140,7 +140,8 @@ const ExpForm: React.FC = () => {
         <form
           key={formKey}
           onSubmit={handleSubmit(onSubmit)}
-          className="sm:px-2 py-0 rounded-2xl mb-2 sm:w-120"
+          className="w-full 
+          md:px-2 py-0 rounded-2xl mb-2 md:w-120 "
         >
           <div className="text-center text-red-800 min-h-7 w-full font-semibold">
             {apiError && (
@@ -152,7 +153,9 @@ const ExpForm: React.FC = () => {
             <label>Information Of</label>
             <select
               {...register("infoOf")}
-              className="rounded-lg bg-slate-700 border border-slate-600 px-4 py-0.5 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full"
+              className="
+              
+              rounded-lg bg-slate-700 border border-slate-600 px-4 py-0.5 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full"
             >
               <option value="" disabled>
                 Select: Expense/Income
@@ -182,7 +185,7 @@ const ExpForm: React.FC = () => {
               });
 
               return (
-                <div key={index} className="w-100 sm:w-full ">
+                <div key={index} className="w-full ">
                   <label className="block mb-0.5">{fields.fieldName}</label>
                   <div className="relative">
                     <input
