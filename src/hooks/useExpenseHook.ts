@@ -2,13 +2,14 @@
 // Targeted Beneficiary  File: MainExpTable
 
 
-import { useQuery } from "@tanstack/react-query"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import API from "../axios"
 import { useExpense } from "../context/expenseContext";
 
 
 export const useExpenseHook = () => {
     const { currentPage, limit, search } = useExpense();
+    const queryClient = useQueryClient();
 
     const fetchAllExpenses = async () => {
 
@@ -36,6 +37,18 @@ export const useExpenseHook = () => {
 
 
     });
+    
+    // Delete Mutation
+    const deleteMutation = useMutation({
+        mutationFn: async ( id: number) => {
+            const response = await API.delete(`/expenses/delete-exp/${id}`);
+            return response.data;
+        },
+        onSuccess: () => {
+            queryClient.invalidateQueries({queryKey: ['expenses']});
+            queryClient.invalidateQueries({queryKey: ['catExpenseData']})
+        },
+    });
 
     return {
         expenses: expensesData?.expenses || [],
@@ -48,7 +61,9 @@ export const useExpenseHook = () => {
 
         isLoading,
         topLeaders: expensesData?.topLeaders || [],
-        error
+        error,
+        deleteExpense: deleteMutation.mutate,
+        isDeleting: deleteMutation.isPending,
     };
 }
 

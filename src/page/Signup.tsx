@@ -14,24 +14,29 @@ const Signup: React.FC = () => {
     inputFields,
   } = useSignupHook();
   return (
-   <div
+    <div
       className="
-      flex flex-col items-center justify-center py-6   
+      w-full flex flex-col items-center justify-center 
+      sm:py-6
     md:py-12
      "
     >
-      <div>
+      <div className="w-full ">
         <form
           onSubmit={handleSubmit(onSubmit)}
-          className="
+          className=" ml-auto mr-auto
           border   py-2 px-2 rounded-2xl shadow-2xl shadow-blue-400 backdrop-blur-sm mb-2
-          md:w-100 md:px-6 md:py-4
+          sm:w-100 md:px-6 md:py-4
           lg:w-100 lg:px-6 lg:py-4
           "
         >
-          <h2 className="
+          <h2
+            className="
           text-3xl text-center font-bold
-          ">Join us Today</h2>
+          "
+          >
+            Join us Today
+          </h2>
           <div
             className="
           text-center text-red-800  min-h-7 w-full font-semibold
@@ -49,13 +54,13 @@ const Signup: React.FC = () => {
 
                 return (
                   <div key={index}>
-                    <label className="block mb-1">{fields.fieldName}</label>
+                    <label className="block mb-1 ">{fields.fieldName}</label>
 
                     <input
                       type={fields.inputType}
                       {...register(fields.nameId)}
                       placeholder={fields.placeHolder}
-                      className="
+                      className=" 
                       rounded-lg bg-slate-700 border w-full border-slate-600 px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500
                       "
                     />

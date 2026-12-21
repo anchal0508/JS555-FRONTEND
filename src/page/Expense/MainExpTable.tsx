@@ -1,6 +1,7 @@
 import type React from "react";
 import { useExpenseHook } from "../../hooks/useExpenseHook";
 import { useExpense } from "../../context/expenseContext";
+import { LucidePencil, Trash } from "lucide-react";
 
 const formatDate = (dateStr: string) => {
   if (!dateStr) return "N/A";
@@ -27,7 +28,8 @@ interface ExpenseData {
 const MainExpTable: React.FC = () => {
   const { limit, currentPage } = useExpense();
 
-  const { allExpenses, isLoading, error } = useExpenseHook();
+  const { allExpenses, isLoading, error, deleteExpense, isDeleting } =
+    useExpenseHook();
 
   if (isLoading) {
     return <div className="text-center py-4">Loading expenses...</div>;
@@ -42,6 +44,11 @@ const MainExpTable: React.FC = () => {
 
   const expenseList: ExpenseData[] = allExpenses.expenses || [];
 
+  const handleDelete = (id: number) => {
+    if (window.confirm("Please confirm if you want to delete Expense")) {
+      deleteExpense(id);
+    }
+  };
   return (
     <div className=" w-full text-center">
       {/* -------------------------- Expense Data --------------------------*/}
@@ -58,24 +65,41 @@ const MainExpTable: React.FC = () => {
                 <th>Date</th>
                 <th>Category</th>
                 <th>Amount</th>
-                <th>Total Expense</th>
-                <th>Total Income</th>
+                <th className="hidden md:table-cell">Total Expense</th>
+                <th className="hidden md:table-cell">Total Income</th>
+                <th>Edit</th>
+                <th>Delete</th>
               </tr>
             </thead>
             <tbody>
               {expenseList.map((data, index) => (
                 <tr className="border-b-2" key={index}>
-                  <td>{(index + 1) + limit * (currentPage - 1)}</td>
+                  <td>{index + 1 + limit * (currentPage - 1)}</td>
                   <td>{formatDate(data.date)}</td>
                   <td>
                     {data.category}
                     <div className="text-xs border-t">
-                      Description: {data.description}
+                      <span className="hidden md:inline">Description:</span>{" "}
+                      {data.description}
                     </div>
                   </td>
                   <td>{data.amount}</td>
-                  <td>{data.totalExp}</td>
-                  <td>{data.totalIncome}</td>
+                  <td className="hidden md:table-cell">{data.totalExp}</td>
+                  <td className="hidden md:table-cell">{data.totalIncome}</td>
+                  <td>
+                    <button className="cursor-pointer m-2 text-yellow-500 active:translate-y-0.5 ">
+                      <LucidePencil />
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      onClick={() => handleDelete(data.id)}
+                      disabled = {isDeleting}
+                      className="cursor-pointer m-2 text-red-500 active:translate-y-0.5"
+                    >
+                      <Trash />
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>
