@@ -40,12 +40,12 @@ const Navbar: React.FC = () => {
     try {
       await API.post("/users/logout");
       console.log("Logout API : ");
-      navigate("/login");
-      setDisplayNav(false);
     } catch (error) {
       console.log("Logout API Failed: ", error);
     } finally {
-      queryClient.removeQueries({ queryKey: ["authUser"] });
+      queryClient.clear(); // clearing all data including expenses
+      navigate("/login");
+      setDisplayNav(false);
     }
   };
 
@@ -62,7 +62,7 @@ const Navbar: React.FC = () => {
           title: (
             <span className="flex flex-col items-center">
               <LucideCircleUser size={35} />
-              <span className="text-sm">{authUser.userInfo.name}</span>
+              <span className="text-sm">{authUser?.userInfo?.name}</span>
             </span>
           ),
           path: "/user-profile",
@@ -111,7 +111,7 @@ const Navbar: React.FC = () => {
             >
               <SquarePower />
 
-              <span className="text-sm ">Lougout</span>
+              <span className="text-sm ">Logout</span>
             </button>
           )}
         </div>

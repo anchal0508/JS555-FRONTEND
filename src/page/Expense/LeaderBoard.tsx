@@ -43,32 +43,50 @@ const LeaderBoard: React.FC = () => {
             <tbody>
               {isLoading ? (
                 <tr>
-                  <td colSpan={2} className="py-4 text-gray-500">Loading Leaders...</td>
+                  <td colSpan={2} className="py-4 text-gray-500">
+                    Loading Leaders...
+                  </td>
                 </tr>
               ) : leaderList.length > 0 ? (
                 leaderList.map((data: any, index: number) => (
-                  <tr key={index} className="border-b hover:bg-slate-50 hover:text-blue-950">
-                    <td className="px-4 py-2 font-medium">{data?.User?.name || "Anonymous User"}</td>
-                    <td className="px-4 py-2 text-amber-600">{data?.totalAmount || 0}</td>
+                  <tr
+                    key={index}
+                    className="border-b hover:bg-slate-50 hover:text-blue-950"
+                  >
+                    <td className="px-4 py-2 font-medium">
+                      {data?.User?.name || "Anonymous User"}
+                    </td>
+                    <td className="px-4 py-2 text-amber-600">
+                      {data?.totalAmount || 0}
+                    </td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td colSpan={2} className="py-4 text-gray-500">No leaders found</td>
+                  <td colSpan={2} className="py-4 text-gray-500">
+                    No leaders found
+                  </td>
                 </tr>
               )}
             </tbody>
           </table>
 
-          <div className="flex gap-5 sm:gap-5 flex-col justify-center items-center h-full py-8 sm:py-4 md:py-0">
-            <div className="mt-4  flex w-ful relative justify-center">
+          <div
+            className="flex gap-5 flex-col justify-center items-center h-full py-8
+          sm:gap-5  sm:py-4 
+          md:py-0"
+          >
+            <div className="mt-4 flex">
               <input
                 type="search"
                 name="searchBar"
                 id="searchBar"
                 onChange={handleSearch}
-                placeholder="Search Here"
-                className="  w-80 max-h-fit rounded-2xl px-4 py-1 shadow-2xl shadow-amber-100 ring-1 ring-amber-400 focus:bg-cyan-500/10"
+                placeholder="Search Expense Here"
+                className="  
+                max-h-fit rounded-2xl px-4 py-1 shadow-2xl shadow-amber-100 ring-1 ring-amber-400 focus:bg-cyan-500/10
+                md:w-full
+                "
               />
 
               <LucideSearch className="  m-1 " />

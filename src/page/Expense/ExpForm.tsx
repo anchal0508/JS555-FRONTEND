@@ -35,7 +35,7 @@ const ExpForm: React.FC = () => {
 
   const infoOfValue = watch("infoOf");
 
-  // 1. AI Category Prediction Mutation
+  // AI Category Prediction Mutation
   const predictMutation = useMutation({
     mutationFn: async (description: string) => {
       const response = await API.post("/expenses/predict-category", {
@@ -51,29 +51,25 @@ const ExpForm: React.FC = () => {
       }
     },
     onError: () => {
-      // Agar API fail ho toh box khali kar dein taaki user manually type kar sake
       setValue("category", "");
     },
   });
 
-  // 2. Description se cursor hatate hi (onBlur) trigger hone wala function
   const handleDescriptionBlur = (e: React.FocusEvent<HTMLInputElement>) => {
     const desc = e.target.value.trim();
     if (!desc || desc.length < 2) return;
 
-    // Agar SALARY select hai toh AI call ki zaroorat nahi
     if (infoOfValue === "SALARY") {
       setValue("category", "Salary", { shouldValidate: true });
       return;
     }
 
-    // Category field mein loading text dikhayein aur error hatayein
     clearErrors("category");
     setValue("category", "✨ Predicting category...");
     predictMutation.mutate(desc);
   };
 
-  // 3. Main Add Expense Mutation
+  //  Main Add Expense Mutation
   const expenseMutation = useMutation({
     mutationFn: async (data: ExpenseData) => {
       const response = await API.post("/expenses/addexp", {
@@ -102,7 +98,6 @@ const ExpForm: React.FC = () => {
   }
 
   const onSubmit = (data: ExpenseData) => {
-    // Jab tak prediction chal rahi ho tab tak submit na hone dein
     if (predictMutation.isPending) return;
     expenseMutation.mutate(data);
   };
@@ -126,10 +121,10 @@ const ExpForm: React.FC = () => {
       placeHolder: "Amount",
     },
     {
-      fieldName: "Category",
+      fieldName: "AI Category - (Google Gemini)",
       inputType: "text",
       nameId: "category",
-      placeHolder: "Category: AI",
+      placeHolder: "Category: Automatic",
     },
     { fieldName: "Date", inputType: "date", nameId: "date", placeHolder: "" },
   ];
