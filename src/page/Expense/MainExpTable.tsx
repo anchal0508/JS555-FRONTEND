@@ -77,7 +77,7 @@ const MainExpTable: React.FC = () => {
                 <th>Category</th>
                 <th>Amount</th>
                 <th className="hidden md:table-cell">Total Expense</th>
-                <th className="hidden md:table-cell">Total Income</th>
+                <th className="hidden md:table-cell">Available Balance</th>
                 <th>Edit</th>
                 <th>Delete</th>
               </tr>
