@@ -1,7 +1,7 @@
 import axios from "axios";
 
-// const BASEURL = "https://api.abcrob.in/api"; // now, to resolve third party cookies issue made same domain
-const BASEURL = 'http://localhost:3000/api';
+const BASEURL = "https://api.abcrob.in/api"; // now, to resolve third party cookies issue made same domain
+// const BASEURL = 'http://localhost:3000/api';
 
 
 const API = axios.create({
