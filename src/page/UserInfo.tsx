@@ -16,7 +16,7 @@ const UserInfo: React.FC = () => {
       gcTime: 30 * 60 * 1000,
       retry: false,
     });
-  
+  console.log(authUser,"23452345234523 23452452345 2452345");
   return (
     <article className="w-full min-h-100 max-w-300 grid grid-rows-[auto_1fr_auto] backdrop-blur-sm">
       {/* Header section with profile photo and basic info */}
@@ -37,10 +37,11 @@ const UserInfo: React.FC = () => {
       {/* Main body for detailed user information */}
       <section className="lg:ml-100">
         <h2>Account Details</h2>
+        <div>Role: {authUser.userInfo.role}</div>
         <div>ID Number: {authUser.userInfo.id}</div>
         <div>Name: {authUser.userInfo.name}</div>
         <div>Email: {authUser.userInfo.email}</div>
-        <div>Role: {authUser.userInfo.role}</div>
+        <div>Phone: {authUser.userInfo.phone}</div>
         {/* Detailed content goes here */}
       </section>
 

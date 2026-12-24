@@ -96,7 +96,7 @@ export const useRazorpayPayment = () =>{
       setErrorMessage(null);
       orderMutation.mutate({ planId });
     },
-    isProcessing: isSdkLoading || orderMutation.isPending || verifyMutation.isPending,
+    isProcessing: orderMutation.isPending || verifyMutation.isPending,
     isSuccess: verifyMutation.isSuccess,
     error: errorMessage || sdkError,
   };

@@ -19,15 +19,16 @@ const LeaderBoard: React.FC = () => {
   const leaderList = topLeaders || [];
 
   // ['authUser'] cache ko subscribe karein taaki role update hote hi component re-render ho
-  const { data: authUser } = useQuery<AuthUserResponse>({
-    queryKey: ["authUser"],
-    queryFn: async () => {
-      const res = await API.get("/users/current-user");
-      return res.data;
-    },
-    staleTime: 16 * 60 * 1000,
-    retry: false,
-  });
+  const { data: authUser, isLoading: isAuthLoading } =
+    useQuery<AuthUserResponse>({
+      queryKey: ["authUser"],
+      queryFn: async () => {
+        const res = await API.get("/users/current-user");
+        return res.data;
+      },
+      staleTime: 16 * 60 * 1000,
+      retry: false,
+    });
 
   const userRole = authUser?.userInfo?.role;
   const hasPremiumAccess = userRole === "PREMIUM" || userRole === "ADMIN";
@@ -133,7 +134,7 @@ const LeaderBoard: React.FC = () => {
         </div>
       </div>
 
-      {!hasPremiumAccess && (
+      {!isAuthLoading && !hasPremiumAccess && (
         <div className="absolute inset-0 bg-amber-300/50 rounded-3xl backdrop-blur-sm z-10">
           <PremiumButton />
         </div>
