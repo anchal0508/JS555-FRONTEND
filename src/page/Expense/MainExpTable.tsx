@@ -124,7 +124,7 @@ const MainExpTable: React.FC = () => {
       {/* Portal: to show form in the center of screen */}
       {SelectedExp &&
         createPortal(
-          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+          <div className="fixed inset-0 z-30 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
             <div className="relative my-auto">
               <UpdateForm expenseData={SelectedExp} onClose={handleClose} />
             </div>
