@@ -9,7 +9,7 @@ interface AuthUserCache {
 }
 
 const PremiumButton: React.FC = () => {
-  const { checkout, isProcessing, isSuccess, error } = useRazorpayPayment();
+  const { checkout, isProcessing, isSuccess, error, isSdkLoading } = useRazorpayPayment();
   const queryClient = useQueryClient();
 
   const authData = queryClient.getQueryData<AuthUserCache>(["authUser"]);
@@ -22,7 +22,7 @@ const PremiumButton: React.FC = () => {
       <button
         type="button"
         onClick={() => checkout("PREMIUM_LIFETIME")}
-        disabled={isProcessing || hasPremiumAccess}
+        disabled={isProcessing || hasPremiumAccess || isSdkLoading}
         className="px-6 py-3 font-bold text-amber-950
              bg-linear-to-r from-amber-400 via-yellow-300 to-amber-500 rounded-lg shadow-md
              hover:from-amber-500 hover:via-yellow-400 hover:to-amber-600 focus:outline-none 
