@@ -73,7 +73,7 @@ const Login: React.FC = () => {
                   />
                   <div
                     className="
-                text-center text-red-800   min-h-7 w-80 font-semibold
+                text-center text-red-800   min-h-7 w-full font-semibold
                 "
                   >
                     {fieldError && (
