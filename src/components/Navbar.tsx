@@ -78,7 +78,6 @@ const Navbar: React.FC = () => {
 
   return (
     <nav className="relative max-w-6xl mx-auto">
-      {/* Aapka original bg-blue-950/50 background rakha hai */}
       <div className="w-full items-center flex justify-between px-4 sm:px-6 py-2 bg-blue-950/50">
         {/* Logo */}
         <Link to="/" onClick={() => setDisplayNav(false)}>
@@ -102,7 +101,7 @@ const Navbar: React.FC = () => {
           )}
         </div>
 
-        {/* Desktop Navigation Bar (pr-40 hatakar proper gap diya hai) */}
+        {/* Desktop Navigation Bar   */}
         <div className="hidden md:flex items-center gap-6 text-white">
           {navlinks.map((data, index) => (
             <Link
@@ -116,7 +115,7 @@ const Navbar: React.FC = () => {
             </Link>
           ))}
 
-          {/* Desktop Logout Button (Profile icon ke barabar align kiya) */}
+          {/* Desktop Logout Button   */}
           {isLoggedIn && (
             <button
               onClick={handleLogout}
@@ -129,7 +128,7 @@ const Navbar: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile View Navigation (Blue theme ke saath) */}
+      {/* Mobile View Navigation   */}
       <div
         className={`${
           displayNav ? "flex" : "hidden"
