@@ -70,7 +70,6 @@ const ForgotPassword: React.FC = () => {
             Request Password Reset
           </h2>
 
-          {/* w-80 hata kar w-full kiya gaya hai */}
           <div className="text-center text-red-800 min-h-7 w-full font-semibold">
             {apiError && (
               <div className="rounded-2xl bg-amber-100/50 px-2 py-1 text-sm">
@@ -94,7 +93,6 @@ const ForgotPassword: React.FC = () => {
                     className="rounded-lg bg-slate-700 border w-full border-slate-600 px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   />
 
-                  {/* w-80 hata kar w-full kiya gaya hai */}
                   <div className="text-center text-red-800 min-h-6 w-full font-semibold mt-1">
                     {fieldError && (
                       <p className="rounded-2xl bg-amber-100/50 px-2 py-0.5 text-sm">

@@ -2,6 +2,7 @@ import type React from "react";
 import logo from "../Images/logo.png";
 import { Link } from "react-router-dom";
 import { SocialIcon } from "react-social-icons";
+
 const Footer: React.FC = () => {
   const navlinks = [
     { title: "Portfolio", path: "/profile" },
@@ -19,65 +20,66 @@ const Footer: React.FC = () => {
     {
       url: "https://facebook.com",
       target: "_blank",
-      re: "noopener noreferrer",
+      rel: "noopener noreferrer",
     },
-    { url: "https://twitter.com", target: "_blank", re: "noopener noreferrer" },
+    {
+      url: "https://twitter.com",
+      target: "_blank",
+      rel: "noopener noreferrer",
+    },
     {
       url: "https://in.linkedin.com",
       target: "_blank",
-      re: "noopener noreferrer",
+      rel: "noopener noreferrer",
     },
     {
       url: "https://youtube.com/abcrob",
       target: "_blank",
-      re: "noopener noreferrer",
+      rel: "noopener noreferrer",
     },
   ];
 
   return (
-    <div
-      className="
-    bg-blue-950/50 flex flex-col text-center items-center gap-2 max-w-300 ml-auto mr-auto
-    sm:grid sm:grid-cols-3
-    "
-    >
-      <div className="w-full h-50 max-w-120">
-        <img
-          className="w-full h-full object-cover transform translate-y-3"
-          src={logo}
-          alt="logo"
-        />
-      </div>
-      <div
-        className="
-      grid grid-cols-2 mb-4
-      "
-      >
-        {navlinks.map((links, index) => (
-          <Link key={index} to={links.path} className="link-style">
-            {links.title}
-          </Link>
-        ))}
-      </div>
-
-      <div
-        className="
-      flex flex-row gap-5 justify-center mb-5 w-fit ml-auto mr-auto
-      sm:grid sm:grid-cols-2 sm:gap-5  
-      "
-      >
-        {socialMediaIcons.map((icon, index) => (
-          <SocialIcon
-            key={index}
-            url={icon.url}
-            target={icon.target}
-            rel={icon.re}
-            className={socialMediaStyle}
-            style={{ height: 40, width: 40 }}
+    <footer className="w-full bg-blue-950/50 backdrop-blur-sm border-t border-white/10 mt-auto overflow-x-hidden">
+      <div className="max-w-6xl mx-auto px-4 py-6 flex flex-col items-center text-center gap-6 sm:grid sm:grid-cols-3 sm:items-center">
+        {/* Logo Section */}
+        <div className="w-full max-w-60 sm:max-w-72 h-28 sm:h-36 mx-auto flex items-center justify-center overflow-hidden">
+          <img
+            className="w-full h-full object-contain"
+            src={logo}
+            alt="Abcrob Logo"
           />
-        ))}
+        </div>
+
+        {/* Navigation Links */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-2 w-full max-w-xs mx-auto text-sm sm:text-base">
+          {navlinks.map((link, index) => (
+            <Link
+              key={index}
+              to={link.path}
+              className="link-style hover:text-cyan-300 transition-colors py-0.5"
+            >
+              {link.title}
+            </Link>
+          ))}
+        </div>
+
+        {/* Social Media Icons */}
+        <div className="flex flex-wrap justify-center gap-4 sm:grid sm:grid-cols-2 sm:gap-4 w-fit mx-auto">
+          {socialMediaIcons.map((icon, index) => (
+            <SocialIcon
+              key={index}
+              url={icon.url}
+              target={icon.target}
+              rel={icon.rel}
+              className={socialMediaStyle}
+              style={{ height: 38, width: 38 }}
+            />
+          ))}
+        </div>
       </div>
-    </div>
+    </footer>
   );
 };
+
 export default Footer;
