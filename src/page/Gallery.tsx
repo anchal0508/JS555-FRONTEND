@@ -103,6 +103,7 @@ const Gallery: React.FC = () => {
       grid grid-cols-2 gap-2 
       sm:grid-cols-3 sm:gap-3
       md:grid-cols-4 md:gap-4
+      shadow-xl transition-all duration-1000 ease-out starting:translate-y-18 starting:opacity-0
       "
       >
         {imageList.map((imgData, index) => (
@@ -110,7 +111,7 @@ const Gallery: React.FC = () => {
             <img
               src={imageBaseUrl + imgData}
               alt={altMsg}
-              className={`rounded-2xl  bg-amber-700/40`}
+              className={`rounded-2xl  bg-amber-700/40 `}
             />
           </div>
         ))}

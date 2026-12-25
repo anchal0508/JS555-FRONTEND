@@ -13,6 +13,7 @@ const ExpensePage: React.FC = () => {
       grid grid-cols-1 lg:grid-cols-2 gap-4
       w-full max-w-6xl 
       p-2 md:p-2 rounded-t-3xl 
+      shadow-xl transition-all duration-1000 ease-out starting:translate-y-12 starting:opacity-0
       "
       >
         <div className=" col-span-1 row-span-1 md:row-span-2 border rounded-xl p-2 backdrop-blur-sm">
@@ -22,7 +23,9 @@ const ExpensePage: React.FC = () => {
         <div className="col-span-1 row-span-1 border rounded-xl p-2 backdrop-blur-sm max-h-50">
           <ExpenseSummry />
         </div>
-        <div className="col-span-1 row-span-1 border rounded-xl p-2 backdrop-blur-sm ">
+        <div className="col-span-1 row-span-1 border rounded-xl p-2 backdrop-blur-sm 
+        shadow-xl transition-all duration-700 ease-out starting:translate-y-18 starting:opacity-0
+        ">
           <LeaderBoard />
         </div>
 

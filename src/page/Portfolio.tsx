@@ -23,6 +23,7 @@ const Portfolio: React.FC = () => {
       ${gridstyle} 
       md:col-span-2
       lg:col-span-4
+      shadow-xl transition-all duration-500 ease-out starting:translate-y-18 starting:opacity-0
       `}
       >
         <ProfileInfo />
@@ -34,6 +35,8 @@ const Portfolio: React.FC = () => {
       items-center justify-center
        md:col-span-1
        lg:col-span-1
+       shadow-xl transition-all duration-1000 ease-out starting:translate-y-18 starting:opacity-0
+
        `}
       >
         <ContactInformation />
@@ -44,6 +47,7 @@ const Portfolio: React.FC = () => {
         ${gridstyle}
         md:col-span-1
         lg:col-span-3
+        shadow-xl transition-all duration-1000 ease-out starting:translate-y-18 starting:opacity-0
         `}
       >
         <Skills />

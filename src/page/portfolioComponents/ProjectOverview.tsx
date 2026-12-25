@@ -33,7 +33,7 @@ const ProjectOverview: React.FC = () => {
       >
         {/* *************************** Frontend *************************** */}
         <div
-          className="
+          className="  
         rounded-md inset-shadow-sm inset-shadow-cyan-600 p-2 flex flex-col items-center
         "
         >

@@ -11,7 +11,7 @@ const ProfileInfo: React.FC = () => {
       <h1
         className="text-3xl mb-3 pb-2 rounded-2xl shadow-2xl shadow-orange-300/50
       sm:col-span-2 sm:grid-rows-1 sm:w-full
-      lg:col-span-1 
+      lg:col-span-1   
       "
       >
         Hi, I'm <br />
