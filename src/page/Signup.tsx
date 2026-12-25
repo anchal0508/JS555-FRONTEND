@@ -13,37 +13,23 @@ const Signup: React.FC = () => {
     isSubmitting,
     inputFields,
   } = useSignupHook();
+
   return (
-    <div
-      className="
-      w-full flex flex-col items-center justify-center 
-      sm:py-6
-    md:py-12
-     "
-    >
-      <div className="w-full ">
+    <div className="w-full flex flex-col items-center justify-center px-4 py-6 md:py-12 overflow-x-hidden">
+      <div className="w-full max-w-md">
         <form
           onSubmit={handleSubmit(onSubmit)}
-          className=" ml-auto mr-auto
-          border   py-2 px-2 rounded-2xl shadow-2xl shadow-blue-400 backdrop-blur-sm mb-2
-          sm:w-100 md:px-6 md:py-4
-          lg:w-100 lg:px-6 lg:py-4
-          "
+          className="w-full mx-auto border py-4 px-4 rounded-2xl shadow-2xl shadow-blue-400 backdrop-blur-sm mb-4 md:px-6 md:py-6"
         >
-          <h2
-            className="
-          text-3xl text-center font-bold
-          "
-          >
+          <h2 className="text-2xl md:text-3xl text-center font-bold mb-2">
             Join us Today
           </h2>
-          <div
-            className="
-          text-center text-red-800  min-h-7 w-full font-semibold
-          "
-          >
+
+          <div className="text-center text-red-800 min-h-7 w-full font-semibold">
             {apiError && (
-              <div className="rounded-2xl bg-amber-100/50">{apiError}</div>
+              <div className="rounded-2xl bg-amber-100/50 px-2 py-1 text-sm">
+                {apiError}
+              </div>
             )}
           </div>
 
@@ -53,20 +39,19 @@ const Signup: React.FC = () => {
                 const fieldError = errors[fields.nameId];
 
                 return (
-                  <div key={index}>
-                    <label className="block mb-1 ">{fields.fieldName}</label>
+                  <div key={index} className="mb-1">
+                    <label className="block mb-1">{fields.fieldName}</label>
 
                     <input
                       type={fields.inputType}
                       {...register(fields.nameId)}
                       placeholder={fields.placeHolder}
-                      className=" 
-                      rounded-lg bg-slate-700 border w-full border-slate-600 px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500
-                      "
+                      className="rounded-lg bg-slate-700 border w-full border-slate-600 px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     />
-                    <div className="text-center text-red-800  min-h-7 w-full font-semibold">
+
+                    <div className="text-center text-red-800 min-h-6 w-full font-semibold mt-1">
                       {fieldError && (
-                        <p className="rounded-2xl bg-amber-100/50">
+                        <p className="rounded-2xl bg-amber-100/50 px-2 py-0.5 text-sm">
                           {fieldError.message}
                         </p>
                       )}
@@ -74,10 +59,11 @@ const Signup: React.FC = () => {
                   </div>
                 );
               })}
+
             <button
               type="submit"
               disabled={isSubmitting}
-              className=" btn-secondry"
+              className="btn-secondry w-full flex items-center justify-center gap-2 mt-2"
             >
               {isSubmitting ? (
                 <>
@@ -90,8 +76,11 @@ const Signup: React.FC = () => {
             </button>
           </div>
         </form>
-        <div className="text-center font-semibold text-2xl">
-          <Link to="/login">Login</Link>
+
+        <div className="text-center font-semibold text-lg sm:text-xl">
+          <Link to="/login" className="hover:underline">
+            Already have an account? Login
+          </Link>
         </div>
       </div>
     </div>
